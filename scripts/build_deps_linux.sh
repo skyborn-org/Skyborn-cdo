@@ -29,7 +29,6 @@ ECCODES_VERSION="2.38.0"
 FFTW_VERSION="3.3.10"
 PROJ_VERSION="9.5.1"
 UDUNITS_VERSION="2.2.28"
-CURL_VERSION="8.11.1"
 
 echo "============================================"
 echo "Building CDO dependencies for Linux"

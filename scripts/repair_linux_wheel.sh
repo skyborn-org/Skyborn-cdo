@@ -121,6 +121,7 @@ fi
 
 # Calculate the RPATH the binary needs inside the installed wheel
 # bin/cdo -> needs $ORIGIN/../lib and $ORIGIN/../../skyborn_cdo.libs
+# shellcheck disable=SC2016  # $ORIGIN is a literal ELF rpath token
 RPATH='$ORIGIN/../lib:$ORIGIN/../../skyborn_cdo.libs'
 
 # Restore pristine binary

@@ -70,5 +70,5 @@ echo "============================================"
 echo "All dependencies built successfully!"
 echo "  Installed to: ${PREFIX}"
 echo "============================================"
-(set +o pipefail; ls -la "${PREFIX}/lib/" | head -30) || true
-(set +o pipefail; ls -la "${PREFIX}/bin/" | grep -E '\.(dll|exe)$' | head -20) || true
+(set +o pipefail; find "${PREFIX}/lib" -maxdepth 1 | head -n 30) || true
+(set +o pipefail; find "${PREFIX}/bin" -maxdepth 1 \( -name '*.dll' -o -name '*.exe' \) | head -n 20) || true

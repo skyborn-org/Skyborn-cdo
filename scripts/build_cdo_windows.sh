@@ -276,6 +276,7 @@ echo "[skyborn-cdo] Configuring CDO for Windows..."
 # Force quote-only include search for src headers to prevent this collision.
 if [[ -f src/Makefile ]]; then
     echo "[skyborn-cdo] Patching src/Makefile include search to avoid process.h collision..."
+    # shellcheck disable=SC2016  # $(srcdir) is a literal Makefile variable
     sed -i 's|^DEFAULT_INCLUDES = .*|DEFAULT_INCLUDES = -iquote $(srcdir) -idirafter $(srcdir)|' src/Makefile
 fi
 
