@@ -34,20 +34,19 @@ BASELINE='linux-vdso|ld-linux|/ld[.-]|/libc\.|/libm\.|/libpthread|/libdl\.|/libr
 copy_missing_libs() {
     local binary="$1"
     local label="$2"
-    ldd "$binary" 2>/dev/null | \
-        grep '=>' | \
-        grep -vE "$BASELINE" | \
-        awk '$3 ~ /^\// {print $3}' | sort -u | \
-        while read -r lib; do
-            if [ -f "$lib" ]; then
-                local base
-                base=$(basename "$lib")
-                if [ ! -e "$LIB_DIR/$base" ]; then
-                    echo "  + $base  <-  $lib  ($label)"
-                    cp -L "$lib" "$LIB_DIR/" 2>/dev/null || true
-                fi
+    local libs
+    libs=$(ldd "$binary" 2>/dev/null | awk '/=>/ && $3 ~ /^\// {print $3}' | grep -vE "$BASELINE" | sort -u || true)
+    while IFS= read -r lib; do
+        [ -n "$lib" ] || continue
+        if [ -f "$lib" ]; then
+            local base
+            base=$(basename "$lib")
+            if [ ! -e "$LIB_DIR/$base" ]; then
+                echo "  + $base  <-  $lib  ($label)"
+                cp -L "$lib" "$LIB_DIR/" 2>/dev/null || true
             fi
-        done
+        fi
+    done <<< "$libs"
 }
 
 echo "=== Collecting CDO runtime dependencies ==="

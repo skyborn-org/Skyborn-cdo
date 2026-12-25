@@ -165,21 +165,21 @@ jobs:
             mkdir -p {project}/src/skyborn_cdo/bin &&
             cp /opt/cdo-install/bin/cdo {project}/src/skyborn_cdo/bin/ &&
             chmod +x {project}/src/skyborn_cdo/bin/cdo &&
-            strip -s {project}/src/skyborn_cdo/bin/cdo 2>/dev/null || true &&
+            (strip -s {project}/src/skyborn_cdo/bin/cdo 2>/dev/null || true) &&
             mkdir -p {project}/src/skyborn_cdo/lib &&
             (cp -a /opt/cdo-deps/lib/*.so* {project}/src/skyborn_cdo/lib/ 2>/dev/null || true) &&
             (cp -a /opt/cdo-deps/lib64/*.so* {project}/src/skyborn_cdo/lib/ 2>/dev/null || true) &&
             (cp -a /opt/cdo-install/lib/*.so* {project}/src/skyborn_cdo/lib/ 2>/dev/null || true) &&
             bash {project}/scripts/fix_linux_deps.sh {project}/src/skyborn_cdo /opt/cdo-install/bin/cdo &&
             mkdir -p {project}/src/skyborn_cdo/share &&
-            (cp -r /opt/cdo-deps/share/proj {project}/src/skyborn_cdo/share/ 2>/dev/null || true) &&
-            (cp -r /opt/cdo-deps/share/udunits {project}/src/skyborn_cdo/share/ 2>/dev/null || true) &&
-            find {project}/src/skyborn_cdo/share/proj/ -type f ! -name 'proj.db' -delete 2>/dev/null || true &&
-            find {project}/src/skyborn_cdo/lib/ -name '*.so*' -type f -exec strip --strip-unneeded {} + 2>/dev/null || true &&
+            cp -r /opt/cdo-deps/share/proj {project}/src/skyborn_cdo/share/ &&
+            cp -r /opt/cdo-deps/share/udunits {project}/src/skyborn_cdo/share/ &&
+            (find {project}/src/skyborn_cdo/share/proj/ -type f ! -name 'proj.db' -delete 2>/dev/null || true) &&
+            (find {project}/src/skyborn_cdo/lib/ -name '*.so*' -type f -exec strip --strip-unneeded {} + 2>/dev/null || true) &&
             echo '=== Pre-build CDO test ===' &&
-            LD_LIBRARY_PATH={project}/src/skyborn_cdo/lib /opt/cdo-install/bin/cdo --version 2>&1 | head -3 || true &&
+            (LD_LIBRARY_PATH={project}/src/skyborn_cdo/lib /opt/cdo-install/bin/cdo --version 2>&1 | head -3 || true) &&
             echo '=== Packaging size check ===' &&
-            du -sh {project}/src/skyborn_cdo/bin/ {project}/src/skyborn_cdo/lib/ {project}/src/skyborn_cdo/share/ 2>/dev/null || true
+            (du -sh {project}/src/skyborn_cdo/bin/ {project}/src/skyborn_cdo/lib/ {project}/src/skyborn_cdo/share/ 2>/dev/null || true)
           CIBW_REPAIR_WHEEL_COMMAND_LINUX: >
             LD_LIBRARY_PATH=/opt/cdo-deps/lib:/opt/cdo-deps/lib64:/opt/cdo-install/lib
             bash /tmp/repair_linux_wheel.sh {dest_dir} {wheel}
@@ -243,13 +243,13 @@ jobs:
             (cp -a /opt/cdo-deps/lib/*.dylib {project}/src/skyborn_cdo/lib/ 2>/dev/null || true) &&
             (cp -a /opt/cdo-install/lib/*.dylib {project}/src/skyborn_cdo/lib/ 2>/dev/null || true) &&
             mkdir -p {project}/src/skyborn_cdo/share &&
-            (cp -r /opt/cdo-deps/share/proj {project}/src/skyborn_cdo/share/ 2>/dev/null || true) &&
-            (cp -r /opt/cdo-deps/share/udunits {project}/src/skyborn_cdo/share/ 2>/dev/null || true) &&
-            find {project}/src/skyborn_cdo/share/proj/ -type f ! -name 'proj.db' -delete 2>/dev/null || true &&
-            strip -x {project}/src/skyborn_cdo/bin/cdo 2>/dev/null || true &&
-            find {project}/src/skyborn_cdo/lib/ -name '*.dylib' -exec strip -x {} + 2>/dev/null || true &&
+            cp -r /opt/cdo-deps/share/proj {project}/src/skyborn_cdo/share/ &&
+            cp -r /opt/cdo-deps/share/udunits {project}/src/skyborn_cdo/share/ &&
+            (find {project}/src/skyborn_cdo/share/proj/ -type f ! -name 'proj.db' -delete 2>/dev/null || true) &&
+            (strip -x {project}/src/skyborn_cdo/bin/cdo 2>/dev/null || true) &&
+            (find {project}/src/skyborn_cdo/lib/ -name '*.dylib' -exec strip -x {} + 2>/dev/null || true) &&
             echo '=== Packaging size check ===' &&
-            du -sh {project}/src/skyborn_cdo/bin/ {project}/src/skyborn_cdo/lib/ {project}/src/skyborn_cdo/share/ 2>/dev/null || true &&
+            (du -sh {project}/src/skyborn_cdo/bin/ {project}/src/skyborn_cdo/lib/ {project}/src/skyborn_cdo/share/ 2>/dev/null || true) &&
             ls -la {project}/src/skyborn_cdo/bin/
           CIBW_REPAIR_WHEEL_COMMAND_MACOS: >
             DYLD_LIBRARY_PATH=/opt/cdo-deps/lib:/opt/cdo-install/lib
