@@ -43,7 +43,7 @@ def test_version(cdo):
     version = cdo.version()
     print(f"  Version output:\n{version}")
     assert "2.5.3" in version, f"Version mismatch: {version}"
-    print(f"  ✓ CDO 2.5.3 confirmed")
+    print("  ✓ CDO 2.5.3 confirmed")
 
 
 def test_operators(cdo):
@@ -56,7 +56,7 @@ def test_operators(cdo):
     for op in key_ops:
         status = "✓" if op in ops else "✗"
         print(f"  {status} {op}")
-    print(f"  ✓ Operator list loaded successfully")
+    print("  ✓ Operator list loaded successfully")
 
 
 def test_sinfon(cdo):
@@ -75,7 +75,7 @@ def test_sinfon(cdo):
     if isinstance(info, list):
         info = "\n".join(info)
     print(f"  sinfon output:\n{info[:500]}")
-    print(f"  ✓ sinfon successful")
+    print("  ✓ sinfon successful")
     return infiles
 
 
@@ -86,7 +86,7 @@ def test_griddes(cdo, infiles):
     if isinstance(grid, list):
         grid = "\n".join(grid)
     print(f"  Grid information:\n{grid[:400]}")
-    print(f"  ✓ griddes successful")
+    print("  ✓ griddes successful")
 
 
 def test_remapbil(cdo, infiles):
@@ -108,7 +108,7 @@ def test_remapbil(cdo, infiles):
         grid = "\n".join(grid)
     assert "xsize     = 360" in grid, "Remapped grid X is incorrect"
     assert "ysize     = 180" in grid, "Remapped grid Y is incorrect"
-    print(f"  ✓ Remapping to r360x180 successful (360x180)")
+    print("  ✓ Remapping to r360x180 successful (360x180)")
 
     os.remove(outfile)
     return True
@@ -122,7 +122,7 @@ def test_mergetime(cdo, infiles):
     if os.path.exists(outfile):
         os.remove(outfile)
 
-    print(f"  Input files:")
+    print("  Input files:")
     for f in files_3months:
         print(f"    {os.path.basename(f)}")
 
@@ -130,7 +130,7 @@ def test_mergetime(cdo, infiles):
     size_mb = os.path.getsize(outfile) / (1024 * 1024)
     print(f"  Output: {outfile}")
     print(f"  Size: {size_mb:.2f} MB")
-    print(f"  ✓ mergetime successful")
+    print("  ✓ mergetime successful")
 
     os.remove(outfile)
     return True
@@ -146,10 +146,10 @@ def test_sellonlatbox(cdo, infiles):
     # China's approximate boundaries: 73-135E, 18-54N
     cdo.sellonlatbox("73,135,18,54", input=infiles[0], output=outfile)
     size_mb = os.path.getsize(outfile) / (1024 * 1024)
-    print(f"  Region: 73-135°E, 18-54°N (China)")
+    print("  Region: 73-135°E, 18-54°N (China)")
     print(f"  Output: {outfile}")
     print(f"  Size: {size_mb:.2f} MB")
-    print(f"  ✓ sellonlatbox crop successful")
+    print("  ✓ sellonlatbox crop successful")
 
     os.remove(outfile)
     return True
@@ -170,10 +170,10 @@ def test_pipeline(cdo, infiles):
         output=outfile
     )
     size_mb = os.path.getsize(outfile) / (1024 * 1024)
-    print(f"  Pipeline: remapbil(r360x180, mergetime(3 files))")
+    print("  Pipeline: remapbil(r360x180, mergetime(3 files))")
     print(f"  Output: {outfile}")
     print(f"  Size: {size_mb:.2f} MB")
-    print(f"  ✓ Pipeline operation successful")
+    print("  ✓ Pipeline operation successful")
 
     os.remove(outfile)
     return True
@@ -189,7 +189,7 @@ def test_tempfile_output(cdo, infiles):
         size_kb = os.path.getsize(tmpfile) / 1024
         print(f"  timmean output: {tmpfile}")
         print(f"  Temporary file size: {size_kb:.1f} KB")
-        print(f"  ✓ Temporary file output successful")
+        print("  ✓ Temporary file output successful")
     finally:
         if os.path.exists(tmpfile):
             os.remove(tmpfile)
@@ -261,7 +261,7 @@ def main():
     if failed:
         print(f"  Failed: {failed}/{total}")
     else:
-        print(f"  All tests passed! ✓")
+        print("  All tests passed! ✓")
 
     return 0 if failed == 0 else 1
 
