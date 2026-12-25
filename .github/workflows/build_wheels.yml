@@ -102,11 +102,11 @@ jobs:
           if [ "$EVENT_NAME" = "push" ] || [ "$EVENT_NAME" = "release" ] || [ "$INPUT_FULL_MATRIX" = "true" ] || [ "$PR_HAS_FULL_CI_LABEL" = "true" ]; then
             FULL_MATRIX="true"
             EXPECTED_TAGS="cp39,cp310,cp311,cp312,cp313,cp314,cp315"
-            TEST_MATRIX='{"include":[{"os":"ubuntu-24.04","python-version":"3.9"},{"os":"ubuntu-24.04","python-version":"3.10"},{"os":"ubuntu-24.04","python-version":"3.12"},{"os":"ubuntu-24.04","python-version":"3.15"},{"os":"macos-15","python-version":"3.9"},{"os":"macos-15","python-version":"3.10"},{"os":"macos-15","python-version":"3.12"},{"os":"macos-15","python-version":"3.15"},{"os":"windows-latest","python-version":"3.9"},{"os":"windows-latest","python-version":"3.10"},{"os":"windows-latest","python-version":"3.12"},{"os":"windows-latest","python-version":"3.15"}]}'
+            TEST_MATRIX='[{"os":"ubuntu-24.04","python-version":"3.9"},{"os":"ubuntu-24.04","python-version":"3.10"},{"os":"ubuntu-24.04","python-version":"3.12"},{"os":"ubuntu-24.04","python-version":"3.15"},{"os":"macos-15","python-version":"3.9"},{"os":"macos-15","python-version":"3.10"},{"os":"macos-15","python-version":"3.12"},{"os":"macos-15","python-version":"3.15"},{"os":"windows-latest","python-version":"3.9"},{"os":"windows-latest","python-version":"3.10"},{"os":"windows-latest","python-version":"3.12"},{"os":"windows-latest","python-version":"3.15"}]'
           else
             FULL_MATRIX="false"
             EXPECTED_TAGS="cp312"
-            TEST_MATRIX='{"include":[{"os":"ubuntu-24.04","python-version":"3.12"}]}'
+            TEST_MATRIX='[{"os":"ubuntu-24.04","python-version":"3.12"}]'
           fi
 
           echo "PREFLIGHT_OK tag=$TAG version=$VERSION full_matrix=$FULL_MATRIX"
