@@ -163,6 +163,7 @@ jobs:
             CDO_INSTALL_PREFIX=/opt/cdo-install
           CIBW_BEFORE_BUILD_LINUX: >
             mkdir -p {project}/src/skyborn_cdo/bin &&
+            rm -f {project}/src/skyborn_cdo/bin/.gitkeep &&
             cp /opt/cdo-install/bin/cdo {project}/src/skyborn_cdo/bin/ &&
             chmod +x {project}/src/skyborn_cdo/bin/cdo &&
             (strip -s {project}/src/skyborn_cdo/bin/cdo 2>/dev/null || true) &&
@@ -237,6 +238,7 @@ jobs:
             MACOSX_DEPLOYMENT_TARGET=15.0
           CIBW_BEFORE_BUILD_MACOS: >
             mkdir -p {project}/src/skyborn_cdo/bin &&
+            rm -f {project}/src/skyborn_cdo/bin/.gitkeep &&
             cp /opt/cdo-install/bin/cdo {project}/src/skyborn_cdo/bin/ &&
             chmod +x {project}/src/skyborn_cdo/bin/cdo &&
             mkdir -p {project}/src/skyborn_cdo/lib &&
@@ -346,6 +348,7 @@ jobs:
           set -euo pipefail
           # Copy CDO binary and its DLL dependencies to package
           mkdir -p src/skyborn_cdo/bin
+          rm -f src/skyborn_cdo/bin/.gitkeep
           cp /opt/cdo-install/bin/cdo.exe src/skyborn_cdo/bin/
 
           # Copy required MinGW runtime DLLs
