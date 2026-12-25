@@ -72,7 +72,7 @@ LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
 # 3.  Verify the repaired wheel
 # -------------------------------------------------------------------
 echo "  Verifying repaired wheel..."
-REPAIRED_WHEEL=$(ls -1 "$DEST_DIR"/*.whl | head -1)
+REPAIRED_WHEEL=$(find "$DEST_DIR" -maxdepth 1 -name '*.whl' -print | head -n 1)
 VERIFY=$(mktemp -d)
 
 unzip -q "$REPAIRED_WHEEL" -d "$VERIFY"

@@ -33,8 +33,7 @@ cd "${CDO_SOURCE}"
 
 # Apply Windows compatibility patches using intelligent Python script
 echo "[skyborn-cdo] Applying Windows compatibility patches..."
-python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "${CDO_SOURCE}"
-if [ $? -ne 0 ]; then
+if ! python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "${CDO_SOURCE}"; then
     echo "[skyborn-cdo] ERROR: Patches failed to apply!"
     exit 1
 fi

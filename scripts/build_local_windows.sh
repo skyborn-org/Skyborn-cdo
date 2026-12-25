@@ -24,8 +24,7 @@ cd "$CDO_SRC"
 # Apply Windows compatibility patches using intelligent Python script
 echo ""
 echo "=== Applying Windows compatibility patches ==="
-python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "$CDO_SRC"
-if [ $? -ne 0 ]; then
+if ! python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "$CDO_SRC"; then
     echo "Warning: Some patches failed to apply"
 fi
 
@@ -92,7 +91,7 @@ fi
 
 echo ""
 echo "=== Building CDO ==="
-make -j$(nproc)
+make -j"$(nproc)"
 
 echo ""
 echo "=== Installing CDO ==="

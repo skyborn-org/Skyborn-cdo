@@ -18,7 +18,7 @@ for pass in 1 2 3 4 5; do
         fi
     done
     # Deduplicate
-    MISSING=$(echo "$MISSING" | tr ' ' '\n' | sort -u | grep -v '^$')
+    MISSING=$(printf '%s\n' "$MISSING" | tr ' ' '\n' | sort -u | grep -v '^$' || true)
 
     if [ -z "$MISSING" ]; then
         echo "Pass $pass: All dependencies resolved!"
@@ -27,14 +27,15 @@ for pass in 1 2 3 4 5; do
 
     echo "Pass $pass: Resolving missing DLLs..."
     COPIED=0
-    for dll in $MISSING; do
+    while IFS= read -r dll; do
+        [ -n "$dll" ] || continue
         src="$MINGW_BIN/$dll"
         if [ -f "$src" ] && [ ! -f "$CDO_BIN/$dll" ]; then
             echo "  Copying $dll"
             cp "$src" "$CDO_BIN/"
             COPIED=$((COPIED + 1))
         fi
-    done
+    done <<< "$MISSING"
     if [ "$COPIED" -eq 0 ]; then
         echo "  No new DLLs to copy. Remaining missing:"
         echo "$MISSING"

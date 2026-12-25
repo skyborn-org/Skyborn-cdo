@@ -5,7 +5,6 @@ Tests for skyborn_cdo Python API.
 import os
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 import tomllib
 from types import SimpleNamespace
@@ -338,7 +337,6 @@ class TestCdoClass:
     def test_call_strip_cdo_prefix(self, cdo):
         """Test that 'cdo' prefix is stripped from command string."""
         # "cdo --version" and "--version" should both work
-        from skyborn_cdo._runner import CdoRunner
         result = cdo("cdo --version")
         assert isinstance(result, (str, int))
 
@@ -577,7 +575,6 @@ class TestCli:
         monkeypatch.setattr(cli, "get_cdo_path", lambda: "cdo")
         monkeypatch.setattr(cli, "get_bundled_env", lambda: {})
 
-        original_os_name = cli.os.name
         monkeypatch.setattr(cli.os, "name", "nt")
 
         class _SubprocessStub:

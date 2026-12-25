@@ -5,11 +5,9 @@ Low-level subprocess runner for CDO commands.
 import os
 import shlex
 import subprocess
-import tempfile
 import threading
 import time
 from dataclasses import dataclass
-from pathlib import Path
 from typing import List, Optional, Union
 
 if os.name == "nt":
