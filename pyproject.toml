@@ -55,8 +55,20 @@ where = ["src"]
 [tool.setuptools.package-data]
 "skyborn_cdo" = ["bin/*", "bin/**/*", "share/**/*", "lib/*", "lib/**/*"]
 
+[tool.setuptools.exclude-package-data]
+"skyborn_cdo" = ["*.c", "bin/.gitkeep"]
+
 [tool.setuptools.dynamic]
 version = { attr = "skyborn_cdo.__version__" }
 
 [project.entry-points.console_scripts]
 skyborn-cdo = "skyborn_cdo._cli:main"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 110
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]

@@ -131,7 +131,7 @@ def diagnostics():
         print(f"  ldd ({len(stdout_lines)} libs):")
         for line in stdout_lines[:30]:
             print(f"    {line.strip()}")
-        not_found = [l for l in stdout_lines if "not found" in l]
+        not_found = [line for line in stdout_lines if "not found" in line]
         if not_found:
             print(f"  *** WARNING: {len(not_found)} libraries NOT FOUND ***")
         if r.stderr.strip():
@@ -1849,7 +1849,7 @@ def assert_file(path):
 def assert_true(cond):
     """Assert condition is true"""
     if not cond:
-        raise AssertionError(f"Condition failed")
+        raise AssertionError("Condition failed")
 
 
 def assert_raises(exc_type, func):

@@ -94,7 +94,10 @@ build_autotools() {
     tar xf "${archive}"
     cd "${dir}"
 
-    ./configure --prefix="${PREFIX}" ${configure_args}
+    local -a args=()
+    read -r -a args <<< "${configure_args}"
+
+    ./configure --prefix="${PREFIX}" "${args[@]}"
     make -j"${JOBS}"
     make install
     echo "--- ${name} installed ---"

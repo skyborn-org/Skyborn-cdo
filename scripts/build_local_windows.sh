@@ -24,8 +24,7 @@ cd "$CDO_SRC"
 # Apply Windows compatibility patches using intelligent Python script
 echo ""
 echo "=== Applying Windows compatibility patches ==="
-python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "$CDO_SRC"
-if [ $? -ne 0 ]; then
+if ! python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "$CDO_SRC"; then
     echo "Warning: Some patches failed to apply"
 fi
 
@@ -87,12 +86,13 @@ echo "=== Configuring CDO ==="
 # GCC 15 + MinGW: prevent local src/process.h from shadowing system <process.h>
 # during libstdc++ gthread includes.
 if [ -f "$BUILD_DIR/src/Makefile" ]; then
+    # shellcheck disable=SC2016  # $(srcdir) is a literal Makefile variable
     sed -i 's|^DEFAULT_INCLUDES = .*|DEFAULT_INCLUDES = -iquote $(srcdir) -idirafter $(srcdir)|' "$BUILD_DIR/src/Makefile"
 fi
 
 echo ""
 echo "=== Building CDO ==="
-make -j$(nproc)
+make -j"$(nproc)"
 
 echo ""
 echo "=== Installing CDO ==="

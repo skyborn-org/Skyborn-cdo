@@ -72,7 +72,7 @@ LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
 # 3.  Verify the repaired wheel
 # -------------------------------------------------------------------
 echo "  Verifying repaired wheel..."
-REPAIRED_WHEEL=$(ls -1 "$DEST_DIR"/*.whl | head -1)
+REPAIRED_WHEEL=$(find "$DEST_DIR" -maxdepth 1 -name '*.whl' -print | head -n 1)
 VERIFY=$(mktemp -d)
 
 unzip -q "$REPAIRED_WHEEL" -d "$VERIFY"
@@ -121,6 +121,7 @@ fi
 
 # Calculate the RPATH the binary needs inside the installed wheel
 # bin/cdo -> needs $ORIGIN/../lib and $ORIGIN/../../skyborn_cdo.libs
+# shellcheck disable=SC2016  # $ORIGIN is a literal ELF rpath token
 RPATH='$ORIGIN/../lib:$ORIGIN/../../skyborn_cdo.libs'
 
 # Restore pristine binary

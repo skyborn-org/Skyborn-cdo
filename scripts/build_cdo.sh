@@ -72,6 +72,7 @@ echo "[skyborn-cdo] Configuring CDO..."
 if [[ "$(uname)" == "Darwin" ]]; then
     RPATH_FLAG="-Wl,-rpath,@loader_path/../lib -Wl,-headerpad_max_install_names"
 else
+    # shellcheck disable=SC2016  # $ORIGIN is a literal ELF rpath token
     RPATH_FLAG='-Wl,-rpath,$ORIGIN/../lib'
 fi
 

@@ -29,7 +29,6 @@ ECCODES_VERSION="2.38.0"
 FFTW_VERSION="3.3.10"
 PROJ_VERSION="9.5.1"
 UDUNITS_VERSION="2.2.28"
-CURL_VERSION="8.11.1"
 
 echo "============================================"
 echo "Building CDO dependencies for Linux"
@@ -51,7 +50,7 @@ fi
 
 # Ensure cmake is available (some images have cmake3)
 if ! command -v cmake &>/dev/null && command -v cmake3 &>/dev/null; then
-    ln -sf "$(which cmake3)" /usr/local/bin/cmake
+    ln -sf "$(command -v cmake3)" /usr/local/bin/cmake
 fi
 
 export PKG_CONFIG_PATH="${PREFIX}/lib/pkgconfig:${PREFIX}/lib64/pkgconfig:${PKG_CONFIG_PATH:-}"
@@ -104,13 +103,16 @@ build_from_tar() {
     tar xf "${archive}"
     cd "${dir}"
 
+    local -a args=()
+    read -r -a args <<< "${configure_args}"
+
     if [[ -f configure ]]; then
-        ./configure --prefix="${PREFIX}" ${configure_args}
+        ./configure --prefix="${PREFIX}" "${args[@]}"
         make -j"${JOBS}"
         make install
     elif [[ -f CMakeLists.txt ]]; then
         mkdir -p build && cd build
-        cmake .. -DCMAKE_INSTALL_PREFIX="${PREFIX}" ${configure_args}
+        cmake .. -DCMAKE_INSTALL_PREFIX="${PREFIX}" "${args[@]}"
         make -j"${JOBS}"
         make install
     fi

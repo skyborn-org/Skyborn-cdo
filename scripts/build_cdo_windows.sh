@@ -33,8 +33,7 @@ cd "${CDO_SOURCE}"
 
 # Apply Windows compatibility patches using intelligent Python script
 echo "[skyborn-cdo] Applying Windows compatibility patches..."
-python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "${CDO_SOURCE}"
-if [ $? -ne 0 ]; then
+if ! python "${PROJECT_DIR}/scripts/patch_cdo_windows.py" apply --cdo-src "${CDO_SOURCE}"; then
     echo "[skyborn-cdo] ERROR: Patches failed to apply!"
     exit 1
 fi
@@ -277,6 +276,7 @@ echo "[skyborn-cdo] Configuring CDO for Windows..."
 # Force quote-only include search for src headers to prevent this collision.
 if [[ -f src/Makefile ]]; then
     echo "[skyborn-cdo] Patching src/Makefile include search to avoid process.h collision..."
+    # shellcheck disable=SC2016  # $(srcdir) is a literal Makefile variable
     sed -i 's|^DEFAULT_INCLUDES = .*|DEFAULT_INCLUDES = -iquote $(srcdir) -idirafter $(srcdir)|' src/Makefile
 fi
 
